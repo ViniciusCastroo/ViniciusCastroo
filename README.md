@@ -1,77 +1,80 @@
-## Hey 👋, I'm Vinicius Castro!  
-  
+## Hey 👋, I'm Vinicius Castro!
 
-<a href="https://www.linkedin.com/in/vinicius-castro-44a66924a/" target="_blank">
-<img src=https://img.shields.io/badge/linkedin-%231E77B5.svg?&style=for-the-badge&logo=linkedin&logoColor=white alt=linkedin style="margin-bottom: 5px;" />
-</a>
-<a href="https://github.com/ViniciusCastroo" target="_blank">
-<img src=https://img.shields.io/badge/github-%2324292e.svg?&style=for-the-badge&logo=github&logoColor=white alt=github style="margin-bottom: 5px;" />
-</a>  
-  
+<div align="center">
 
-### Glad to see you here!  
-📔 Cursando Engenharia de Software na FIAP  
+<img src="https://readme-typing-svg.herokuapp.com?font=Inter&size=26&duration=3000&pause=1000&center=true&vCenter=true&width=700&lines=Fullstack+Developer;Backend+%7C+DevOps+%7C+Cybersecurity;Building+real+systems+and+solutions" />
 
-Sou estudante de Engenharia de Software com foco em desenvolvimento **fullstack**, automação, infraestrutura e segurança.  
+</div>
 
-Tenho experiência prática construindo sistemas reais, atuando tanto no backend quanto no frontend, além de lidar com ambientes, organização de serviços e comunicação entre sistemas.  
+<br/>
 
-Busco sempre soluções simples, bem estruturadas e que funcionem de verdade no dia a dia.  
-  
+<div align="center">
+  <a href="https://www.linkedin.com/in/vinicius-castro-44a66924a/" target="_blank">
+    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" />
+  </a>
+  <a href="https://github.com/ViniciusCastroo" target="_blank">
+    <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" />
+  </a>
+  <a href="mailto:vsilvaoffice@gmail.com">
+    <img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" />
+  </a>
+</div>
 
-<br/>  
+### Glad to see you here!
 
-- #### 📫 How to reach me: vi230206@gmail.com  
+Software Engineering student at FIAP
 
-- #### 🚀 Atualmente trabalhando com:
-  - APIs e backend em Python  
-  - Interfaces e dashboards com React  
-  - Docker e organização de ambientes  
-  - PostgreSQL  
-  - Automação com scripts e Ansible  
-  - Noções de redes e segurança  
+I'm a Software Engineering student focused on **fullstack development**, automation, infrastructure, and security.
 
-- #### 🌱 Atualmente evoluindo:
-  - Arquitetura de software  
-  - Desenvolvimento fullstack  
-  - DevOps e CI/CD  
-  - Redes e segurança aplicada  
+I have hands-on experience building real systems, working across both backend and frontend, while also dealing with environments, service organization, and communication between systems.
 
-- #### ⚡ Fun fact:
-  Sempre acabo otimizando alguma coisa — seja código, ambiente ou até rede 😅  
+I like understanding the system as a whole — from interface to infrastructure — always aiming for simple, well-structured solutions that work well in practice.
 
+<br/>
 
-</td></tr></table>  
+- ####  Reach me at: `vsilvaoffice@gmail.com`
 
-<br/>  
+- ####  Currently working with:
+  - Python APIs and backend development
+  - React interfaces and dashboards
+  - Fullstack integration (frontend + backend)
+  - Docker and environment setup
+  - PostgreSQL
+  - Automation with scripts and Ansible
+  - Networking and security fundamentals
 
+- ####  Currently improving:
+  - Software architecture
+  - More structured fullstack development
+  - DevOps and CI/CD
+  - Networking and applied security
+  - System performance and organization
 
-<div align="center">  
-<a href="https://www.w3schools.com/css/" target="_blank"><img style="margin: 10px" src="https://profilinator.rishav.dev/skills-assets/css3-original-wordmark.svg" alt="CSS3" height="50" /></a>  
-<a href="https://en.wikipedia.org/wiki/HTML5" target="_blank"><img style="margin: 10px" src="https://profilinator.rishav.dev/skills-assets/html5-original-wordmark.svg" alt="HTML5" height="50" /></a>  
-<a href="https://www.python.org/" target="_blank"><img style="margin: 10px" src="https://profilinator.rishav.dev/skills-assets/python-original.svg" alt="Python" height="50" /></a>  
-<a href="https://www.linux.org/" target="_blank"><img style="margin: 10px" src="https://profilinator.rishav.dev/skills-assets/linux-original.svg" alt="Linux" height="50" /></a>  
-<a href="https://github.com/" target="_blank"><img style="margin: 10px" src="https://profilinator.rishav.dev/skills-assets/git-scm-icon.svg" alt="Git" height="50" /></a>  
-<a href="https://www.arduino.cc/" target="_blank"><img style="margin: 10px" src="https://profilinator.rishav.dev/skills-assets/arduino.png" alt="Arduino" height="50" /></a>  
-</div>  
+<br/>
 
-<br/>  
+##  Tech Stack
 
+<div align="center">
+  <img src="https://skillicons.dev/icons?i=python,django,react,tailwind,html,css,docker,linux,git,github,postgres,ansible" />
+</div>
 
-<table><tr><td valign="top" width="50%">
+<br/>
 
-<img src="https://github-readme-stats.vercel.app/api?username=ViniciusCastroo&show_icons=true&count_private=true&hide_border=true" align="left" />
+##  GitHub Stats
 
-</td><td valign="top" width="50%">
+<div align="center">
+  <img height="160em" src="https://github-readme-stats.vercel.app/api?username=ViniciusCastroo&show_icons=true&theme=tokyonight&hide_border=true" />
+  <img height="160em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=ViniciusCastroo&layout=compact&theme=tokyonight&hide_border=true" />
+</div>
 
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=ViniciusCastroo&hide_border=true&layout=compact" align="left" style="width: 100%" />
+<br/>
 
-</td></tr></table>  
+##  Streak Stats
 
-<br/>  
+<div align="center">
+  <img src="https://streak-stats.demolab.com?user=ViniciusCastroo&theme=tokyonight&hide_border=true" />
+</div>
 
-<br/>  
-
-<br/>  
-
-<br />
+<br/>
+<br/>
+<br/>

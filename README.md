@@ -60,21 +60,3 @@ I like understanding the system as a whole — from interface to infrastructure 
 
 <br/>
 
-##  GitHub Stats
-
-<div align="center">
-  <img height="160em" src="https://github-readme-stats.vercel.app/api?username=ViniciusCastroo&show_icons=true&theme=tokyonight&hide_border=true" />
-  <img height="160em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=ViniciusCastroo&layout=compact&theme=tokyonight&hide_border=true" />
-</div>
-
-<br/>
-
-##  Streak Stats
-
-<div align="center">
-  <img src="https://streak-stats.demolab.com?user=ViniciusCastroo&theme=tokyonight&hide_border=true" />
-</div>
-
-<br/>
-<br/>
-<br/>

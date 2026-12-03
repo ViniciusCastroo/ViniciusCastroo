@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<img src="https://readme-typing-svg.herokuapp.com?font=Inter&size=26&duration=3000&pause=1000&center=true&vCenter=true&width=700&lines=Fullstack+Developer;Backend+%7C+DevOps+%7C+Cybersecurity;Building+real+systems+and+solutions" />
+<img src="assets/terminal.svg" alt="vsilva@linux terminal" />
 
 </div>
 
@@ -51,12 +51,3 @@ I like understanding the system as a whole — from interface to infrastructure 
   - System performance and organization
 
 <br/>
-
-##  Tech Stack
-
-<div align="center">
-  <img src="https://skillicons.dev/icons?i=python,django,react,tailwind,html,css,docker,linux,git,github,postgres,ansible" />
-</div>
-
-<br/>
-

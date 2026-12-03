@@ -2,11 +2,11 @@
 Uso: python3 gen.py  (precisa de Pillow e internet p/ baixar os ícones)"""
 import re, urllib.request
 from html import escape
-from PIL import Image, ImageEnhance, ImageOps
+from PIL import Image, ImageEnhance, ImageSequence
 
-# --- Dracula ---
-BG, BORDER, FG, COMMENT = "#282a36", "#44475a", "#f8f8f2", "#6272a4"
-PURPLE, PINK, CYAN, GREEN = "#bd93f9", "#ff79c6", "#8be9fd", "#50fa7b"
+# --- preto e vermelho ---
+BG, BORDER, FG, COMMENT = "#0b0b0b", "#3a0d0d", "#e8e8e8", "#6b6b6b"
+PURPLE, PINK, CYAN, GREEN = "#ff3b3b", "#e50914", "#d14545", "#ff3b3b"   # nomes antigos, cores novas
 
 USER, HOST = "vsilva", "linux"
 INFO = [
@@ -27,33 +27,39 @@ CONTACTS = [("LinkedIn", "vinicius-castro-44a66924a"),
 
 W, H = 980, 680
 COLS, CW, LH = 88, 4.8, 8          # colunas da arte, largura e altura do caractere
-RAMP = ".:-=+*#%@@"                 # escuro -> claro
+RAMP = " .:-=+*#%@"
+NCOLORS = 12
+CROP = (90, 20, 310, 285)            # recorte do GIF (400x300): só o Batman                 # escuro -> claro
 
 
 def ascii_art(path):
-    im = Image.open(path).convert("RGB").crop((40, 0, 260, 200))   # foco no rosto
-    im = ImageOps.autocontrast(im, cutoff=2)
-    im = ImageEnhance.Color(im).enhance(1.6)
-    im = ImageEnhance.Brightness(im).enhance(1.3)
-    rows = round(COLS * im.height / im.width * CW / LH)
-    im = im.resize((COLS, rows))
-    pal = im.quantize(14)                       # poucas cores -> poucas classes CSS
-    colors = pal.getpalette()[:14 * 3]
-    gray = im.convert("L")
-    lines = []
-    for y in range(rows):
-        spans, cur, buf = [], None, ""
-        for x in range(COLS):
-            ch = RAMP[gray.getpixel((x, y)) * (len(RAMP) - 1) // 255]
-            c = pal.getpixel((x, y))
-            if c != cur and buf:
-                spans.append((cur, buf)); buf = ""
-            cur, buf = c, buf + ch
-        spans.append((cur, buf))
-        lines.append(spans)
+    """Retorna (quadros, css, ms_por_quadro). Cada quadro = linhas de (cor, texto)."""
+    gif = Image.open(path)
+    ms = gif.info.get("duration", 100)
+    imgs = [f.convert("RGB").crop(CROP) for f in ImageSequence.Iterator(gif)]
+    rows = round(COLS * imgs[0].height / imgs[0].width * CW / LH)
+    imgs = [ImageEnhance.Brightness(im.resize((COLS, rows))).enhance(1.4) for im in imgs]
+    pal_img = imgs[len(imgs) // 2].quantize(NCOLORS)       # paleta única p/ todos
+    colors = pal_img.getpalette()[:NCOLORS * 3]
+    frames = []
+    for im in imgs:
+        pal = im.quantize(palette=pal_img, dither=Image.Dither.NONE)
+        gray = im.convert("HSV").getchannel("V").point(lambda v: int(255 * (v / 255) ** 0.6))  # vermelho conta como claro; gamma realça o cinza
+        lines = []
+        for y in range(rows):
+            spans, cur, buf = [], None, ""
+            for x in range(COLS):
+                ch = RAMP[gray.getpixel((x, y)) * (len(RAMP) - 1) // 255]
+                c = pal.getpixel((x, y))
+                if c != cur and buf:
+                    spans.append((cur, buf)); buf = ""
+                cur, buf = c, buf + ch
+            spans.append((cur, buf))
+            lines.append(spans)
+        frames.append(lines)
     css = "".join(f".c{i}{{fill:#{colors[3*i]:02x}{colors[3*i+1]:02x}{colors[3*i+2]:02x}}}"
-                  for i in range(14))
-    return lines, css
+                  for i in range(NCOLORS))
+    return frames, css, ms
 
 
 def icon(slug, color):
@@ -69,7 +75,8 @@ def prompt(x, y, tail=""):
 
 
 def main():
-    lines, art_css = ascii_art("assets/batman.png")
+    frames, art_css, ms = ascii_art("assets/batman.gif")
+    n, total = len(frames), len(frames) * ms / 1000
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{USER}@{HOST} terminal">',
            "<style>",
            "text{font-family:'JetBrains Mono','Fira Code',Consolas,Menlo,'DejaVu Sans Mono',monospace;white-space:pre}",
@@ -77,25 +84,26 @@ def main():
            f".p{{font-size:13px;fill:{FG};font-family:ui-sans-serif,system-ui,'Segoe UI',sans-serif;font-weight:600}}",
            f".u{{fill:{PURPLE}}}.h{{fill:{PINK}}}.k{{fill:{CYAN}}}.d{{fill:{COMMENT}}}.b{{font-weight:700}}",
            # arte aparece linha a linha; uma "luz" varre a imagem em loop
-           ".row{opacity:0;animation:in .25s forwards}@keyframes in{to{opacity:1}}",
-           ".scan{animation:scan 4s linear infinite}@keyframes scan{from{transform:translateY(0)}to{transform:translateY(%dpx)}}" % (len(lines) * LH),
+           # cada quadro fica visível 1/n do ciclo, com atraso i*ms
+           f".fr{{visibility:hidden;animation:fr {total:.2f}s step-end infinite}}.f0{{visibility:visible}}",
+           f"@keyframes fr{{0%{{visibility:visible}}{100/n:.3f}%{{visibility:hidden}}100%{{visibility:hidden}}}}",
            f".cur{{fill:{FG};animation:blink 1s step-end infinite}}@keyframes blink{{50%{{opacity:0}}}}",
            art_css, "</style>",
            f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="12" fill="{BG}" stroke="{BORDER}" stroke-width="2"/>',
            f'<path d="M1 38 H{W-1}" stroke="{BORDER}"/>',
-           '<circle cx="22" cy="19" r="6" fill="#ff5555"/><circle cx="42" cy="19" r="6" fill="#f1fa8c"/><circle cx="62" cy="19" r="6" fill="#50fa7b"/>',
+           '<circle cx="22" cy="19" r="6" fill="#e50914"/><circle cx="42" cy="19" r="6" fill="#7a0c0c"/><circle cx="62" cy="19" r="6" fill="#3a3a3a"/>',
            f'<text x="{W/2}" y="24" text-anchor="middle" class="t d" style="font-size:13px">{USER}@{HOST}: ~</text>',
            prompt(24, 64, "fetch")]
 
     # arte
-    ax, ay = 24, 120
-    out.append("<g>")
-    for i, spans in enumerate(lines):
-        tsp = "".join(f'<tspan class="c{c}">{escape(s)}</tspan>' for c, s in spans)
-        out.append(f'<text x="{ax}" y="{ay + i*LH}" class="a row" textLength="{COLS*CW}" '
-                   f'lengthAdjust="spacing" style="animation-delay:{i*0.04:.2f}s">{tsp}</text>')
-    out.append(f'<rect class="scan" x="{ax}" y="{ay-LH}" width="{COLS*CW}" height="3" fill="{PURPLE}" opacity=".25"/>')
-    out.append("</g>")
+    ax, ay = 24, 96
+    for f, lines in enumerate(frames):
+        out.append(f'<g class="fr{" f0" if f == 0 else ""}" style="animation-delay:{f*ms/1000:.2f}s">')
+        for i, spans in enumerate(lines):
+            tsp = "".join(f'<tspan class="c{c}">{escape(t)}</tspan>' for c, t in spans)
+            out.append(f'<text x="{ax}" y="{ay + i*LH}" class="a" textLength="{COLS*CW}" '
+                       f'lengthAdjust="spacing">{tsp}</text>')
+        out.append("</g>")
 
     # info
     x, y = ax + COLS * CW + 30, 96
@@ -118,7 +126,7 @@ def main():
     y = section("stack", y + 14) - 12
     for i, (name, slug) in enumerate(STACK):
         px, py = x + (i % 3) * 158, y + (i // 3) * 38
-        out.append(f'<rect x="{px}" y="{py}" width="150" height="30" rx="7" fill="#21222c" stroke="{BORDER}"/>')
+        out.append(f'<rect x="{px}" y="{py}" width="150" height="30" rx="7" fill="#151515" stroke="{BORDER}"/>')
         out.append(f'<g transform="translate({px+9} {py+7}) scale(0.6667)"><path fill="{PURPLE}" d="{icon(slug, PURPLE)}"/></g>')
         out.append(f'<text x="{px+34}" y="{py+20}" class="p">{name}</text>')
     y += (len(STACK) + 2) // 3 * 38 + 26
